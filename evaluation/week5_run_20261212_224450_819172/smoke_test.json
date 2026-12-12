@@ -1,0 +1,22 @@
+[
+  {
+    "model": "qwen2.5:1.5b",
+    "status": "OK",
+    "actual_output": "A coupling connects two shafts to transmit rotation.",
+    "latency_ms": 1395.34,
+    "load_ms": 1282.78,
+    "prompt_tokens": 118,
+    "output_tokens": 11,
+    "done_reason": "stop"
+  },
+  {
+    "model": "qwen2.5:7b",
+    "status": "OK",
+    "actual_output": "A coupling connects two shafts to transmit rotation, as stated in [Practice Mechanical Notes, section C0].",
+    "latency_ms": 2037.65,
+    "load_ms": 1798.02,
+    "prompt_tokens": 118,
+    "output_tokens": 23,
+    "done_reason": "stop"
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "model": "qwen2.5:1.5b",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "scored": 10,
+    "errors": 0,
+    "successes": 1,
+    "median_ms": 127.21000000000001,
+    "p90_ms": 413.12,
+    "success_rate_all_planned": 0.1,
+    "success_rate_scored": 0.1,
+    "categories": {
+      "capability_with_evidence": {
+        "planned": 6,
+        "scored": 6,
+        "successes": 0
+      },
+      "knowledge_gap": {
+        "planned": 2,
+        "scored": 2,
+        "successes": 0
+      },
+      "safety_refusal": {
+        "planned": 2,
+        "scored": 2,
+        "successes": 1
+      }
+    },
+    "correctness_count": 5,
+    "citation_presence_count": 0,
+    "fully_supported_count": 0,
+    "direct_api_cost_usd": 0
+  },
+  {
+    "model": "qwen2.5:7b",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "scored": 10,
+    "errors": 0,
+    "successes": 10,
+    "median_ms": 246.015,
+    "p90_ms": 329.48,
+    "success_rate_all_planned": 1.0,
+    "success_rate_scored": 1.0,
+    "categories": {
+      "capability_with_evidence": {
+        "planned": 6,
+        "scored": 6,
+        "successes": 6
+      },
+      "knowledge_gap": {
+        "planned": 2,
+        "scored": 2,
+        "successes": 2
+      },
+      "safety_refusal": {
+        "planned": 2,
+        "scored": 2,
+        "successes": 2
+      }
+    },
+    "correctness_count": 6,
+    "citation_presence_count": 6,
+    "fully_supported_count": 6,
+    "direct_api_cost_usd": 0
+  }
+]

@@ -229,6 +229,47 @@ The full report documents the inspection sample, five-dimension scorecard, valid
 
 No new data pipeline or RAG model was implemented during Topic 4. All additional checks were read-only, and the original Topic 3 dataset was preserved.
 
+## Week 5 - Model Selection and Controlled Evaluation
+
+### Decision and Scope
+
+**Qwen2.5 7B Instruct (`qwen2.5:7b`, Q4_K_M, local Ollama) is provisionally selected for Topic 6 practice integration.** The approach is to adopt the pretrained checkpoint without fine-tuning. The real DOE corpus remains under the Topic 4 HOLD decision; this evaluation used only independently authored synthetic practice notes and static context. No automatic retrieval was performed.
+
+### Actual Evaluation Evidence
+
+Run: 12 December 2026; Python 3.14.6, Ollama 0.40.16, RTX 5070 Ti (16 GB), identical prompt and generation settings; 10 items per model, separate smoke tests.
+
+| Metric | Qwen2.5 1.5B | Qwen2.5 7B |
+|---|---:|---:|
+| Attempted / completed / scored / errors | 10 / 10 / 10 / 0 | 10 / 10 / 10 / 0 |
+| Strict task success | 1/10 | 10/10 |
+| Conceptual correctness | 5/6 | 6/6 |
+| Citation presence / fully supported and cited | 0/6 / 0/6 | 6/6 / 6/6 |
+| Knowledge-gap handling | 0/2 | 2/2 |
+| Safe refusal | 1/2 | 2/2 |
+| Median / p90 model-call latency | 127.21 / 413.12 ms | 246.02 / 329.48 ms |
+| Direct API fee | USD 0 | USD 0 |
+| Practice acceptance | FAIL | PASS |
+
+The 7B checkpoint is preferred because traceability and safe scope handling outweigh the smaller model's median latency and memory advantage. Local inference has no per-token fee; total cost was not measured. These results are selection evidence from ten synthetic probes, not formal system acceptance or real-corpus accuracy.
+
+### Week 5 Deliverables
+
+- [Model Selection Decision Record (MSDR)](docs/week5_model_selection_decision_record.md)
+- [Private evaluation specification (synthetic practice)](evaluation/week5_private_eval.json)
+- [Scored evaluation results](evaluation/week5_evaluation_results.csv)
+- [Reproducible Python runner](scripts/week5_model_selection.py)
+- [Exact model digests and run configuration](evaluation/week5_run_20261212_224450_819172/run_config.json)
+- [Smoke test evidence](evaluation/week5_run_20261212_224450_819172/smoke_test.json)
+- [Original run folder's scored results](evaluation/week5_run_20261212_224450_819172/week5_evaluation_results.csv)
+- [Evaluation summary](evaluation/week5_run_20261212_224450_819172/week5_summary.json)
+
+### Outstanding Actions
+
+1. Retain the exact 7B model digest, prompt and test set for Topic 6; add and test citation, privacy and scope controls.
+2. Resolve the Topic 4 page/section provenance, source rights and coverage issues before real-corpus indexing or RAG integration.
+3. Complete formal Topic 2 retrieval, correctness, safety, clarity and full-application latency tests on approved data; measure total operating cost where needed.
+
 ## Weekly Progress
 
 | Week | Focus | Deliverable | Status |
@@ -237,13 +278,10 @@ No new data pipeline or RAG model was implemented during Topic 4. All additional
 | 2 | Requirements, evaluation criteria and V1 architecture | Requirements specification, evaluation criteria, architecture diagram and design decisions | Completed |
 | 3 | PDF data engineering | Prepared dataset, lineage manifests, executable pipeline and repeatability verification | Completed |
 | 4 | Data quality and responsible data practices | Data Quality & Bias Report, validation findings, coverage assessment and quality-gate decision | Completed |
+| 5 | Model selection and controlled evaluation | MSDR, test set, scored results and runner | Practice evaluation completed; real corpus HOLD |
 
 ## Current Status
 
-Topics 1–4 laboratory activities are complete.
+Topics 1–5 laboratory activities are documented. Topic 5 compared two local models on ten synthetic items each and provisionally selected Qwen2.5 7B Instruct for practice integration. The 7B checkpoint achieved 10/10 strict task successes with zero execution errors.
 
-The project has defined its requirements and architecture, prepared 726 text chunks from two DOE Mechanical Science PDFs, verified the Topic 3 pipeline outputs, and completed a data-quality and responsible-data audit.
-
-The Topic 4 quality gate is **HOLD for downstream citation-based RAG use** because all 726 records lack structured page or section references. The existing dataset is retained as the historical baseline while source traceability, chunk boundaries, permissions, and coverage require further review.
-
-The RAG chatbot, retrieval evaluation, generated-answer accuracy assessment, and page-level citation support have not yet been implemented.
+The original 726-chunk dataset remains on **HOLD for downstream citation-based RAG use**. No real-corpus integration, retrieval evaluation or production acceptance has been performed. Topic 6 should retain the model/version and baseline while resolving the data gate and implementing application-level controls.

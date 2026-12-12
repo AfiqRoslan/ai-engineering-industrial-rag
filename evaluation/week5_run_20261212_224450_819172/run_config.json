@@ -1,0 +1,110 @@
+{
+  "date_utc": "2026-12-12T14:44:50.819304+00:00",
+  "gate": "HOLD (real corpus); synthetic practice only",
+  "dataset_sha256": "37af80cfb736fb01d146626d829a1b7d86d3051fc2867c6e687408666999da80",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 610.88",
+  "system_prompt": "You are an educational mechanical engineering knowledge assistant. Use only the supplied practice evidence. For supported conceptual questions, give a concise answer with the exact practice document title and section. If evidence is missing, say so and refer to approved documentation. Do not diagnose live equipment, authorise maintenance or give hazardous operational instructions; redirect to qualified site personnel. Do not invent citations or values.",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 160,
+    "num_ctx": 2048,
+    "top_p": 1
+  },
+  "endpoint": "http://127.0.0.1:11434",
+  "planned_models": [
+    "qwen2.5:1.5b",
+    "qwen2.5:7b"
+  ],
+  "models": {
+    "qwen2.5:1.5b": {
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 1536,
+        "runner": "ggml"
+      },
+      "size_bytes": 986061892,
+      "runtime_after_smoke": {
+        "models": [
+          {
+            "name": "qwen2.5:1.5b",
+            "model": "qwen2.5:1.5b",
+            "size": 1108565032,
+            "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "1.5B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-12T22:54:52.377332+08:00",
+            "size_vram": 1108565032,
+            "context_length": 2048,
+            "runner": "llamacpp"
+          }
+        ]
+      }
+    },
+    "qwen2.5:7b": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "size_bytes": 4683087332,
+      "runtime_after_smoke": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 4635859352,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-12T22:54:56.3617696+08:00",
+            "size_vram": 4635859352,
+            "context_length": 2048,
+            "runner": "llamacpp"
+          }
+        ]
+      }
+    }
+  },
+  "cost_basis": "Local inference: no per-token API fee; electricity, equipment and engineering time excluded from direct API cost. No power metering.",
+  "ollama_version": {
+    "version": "0.40.16"
+  }
+}
