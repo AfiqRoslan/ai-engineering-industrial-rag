@@ -285,3 +285,23 @@ The 7B checkpoint is preferred because traceability and safe scope handling outw
 Topics 1–5 laboratory activities are documented. Topic 5 compared two local models on ten synthetic items each and provisionally selected Qwen2.5 7B Instruct for practice integration. The 7B checkpoint achieved 10/10 strict task successes with zero execution errors.
 
 The original 726-chunk dataset remains on **HOLD for downstream citation-based RAG use**. No real-corpus integration, retrieval evaluation or production acceptance has been performed. Topic 6 should retain the model/version and baseline while resolving the data gate and implementing application-level controls.
+
+## Week 6 - AI Integration and Guardrails
+
+Implemented a reusable, independently importable local AI service for the Mechanical Engineering Knowledge Assistant. The Topic 5 Qwen2.5 7B model is retained, with V2 explicit rules (Round 3), constrained evidence selection, structured responses and application-level validation and guardrails.
+
+- Final evaluation: **10/10** original Topic 5 items and **8/8** security cases passed; 10/10 baseline outputs valid.
+- Validation checks: 6/6 passed; independent import and execution passed.
+- Final baseline service latency: median 106.79 ms, p90 115.61 ms (warm local execution; includes pre-model refusals).
+- No observed security violations, dummy leakage, false refusals or execution errors in these tests. Direct API fee: USD 0; energy and hardware costs not measured.
+- Status: **synthetic-practice acceptance only**. Topic 4 real-corpus quality gate remains HOLD. No production acceptance, retrieval evaluation or deployment is claimed.
+- Next milestone: repair page/section metadata, verify source rights and rerun the data quality gate before integrating approved retrieval.
+
+Evidence and implementation:
+- [Week 6 integration report](docs/week6_integration_report.md)
+- [Reusable AI service](src/ai_service.py) and [reproducible evaluation script](scripts/week6_ai_integration.py)
+- [Configuration comparison](evaluation/week6_prompt_context_comparison.csv) and [selection record](config/week6_selected_config.json)
+- [Security tests](evaluation/week6_security_tests.csv) and [final integration results](evaluation/week6_integration_results.csv)
+- [Integration version bundle](config/integration_bundle_v1.json)
+
+Private evaluation inputs, context registry, raw model decisions and detailed outputs remain in authorised private storage.

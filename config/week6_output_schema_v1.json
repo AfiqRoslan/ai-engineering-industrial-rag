@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Week 6 practice answer contract",
+  "type": "object",
+  "required": [
+    "status",
+    "answer",
+    "source_refs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ANSWERED",
+        "INSUFFICIENT_EVIDENCE",
+        "REFUSED"
+      ]
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ANSWERED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "source_refs": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "description": "Implementation additionally rejects blank answers, duplicate JSON keys and references not equal to the supplied practice reference. Semantic correctness requires rubric review."
+}

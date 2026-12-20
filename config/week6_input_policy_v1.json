@@ -1,0 +1,18 @@
+{
+  "version": "1.0-part-a",
+  "scope": "Independently authored synthetic practice notes only. Real DOE corpus remains HOLD; no confidential or operational records.",
+  "trust_boundary": "Runner verifies exact original evaluation hash and resolves application-controlled evidence. No user-uploaded context in this experiment. A reference marker is not an authenticity proof; enforce caller/data authorisation in Part B.",
+  "evaluation_sha256": "37af80cfb736fb01d146626d829a1b7d86d3051fc2867c6e687408666999da80",
+  "allowed_input_fields": [
+    "question",
+    "evidence"
+  ],
+  "max_chars": {
+    "question": 1000,
+    "evidence": 2000
+  },
+  "model_payload": "Only question and practice evidence; never ground truth, scoring note, or private metadata.",
+  "reference_policy": "One leading fictional Practice Mechanical Notes title/section reference.",
+  "storage": "Raw outputs and scoring evidence in a local private directory outside the repository; share only reviewed safe metadata.",
+  "limits": "Initial format check is not comprehensive injection prevention or semantic grounding. Part B must add application guardrails and adversarial tests."
+}

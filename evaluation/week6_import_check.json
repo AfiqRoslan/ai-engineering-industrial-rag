@@ -1,0 +1,11 @@
+{
+  "independent_process": true,
+  "python_return_code": 0,
+  "entrypoint": "src.ai_service.integrated_service",
+  "permitted_call_status": "ANSWERED",
+  "permitted_model_called": true,
+  "permitted_latency_ms": 165.92,
+  "pre_model_stop_status": "REFUSED",
+  "pre_model_stop_model_called": false,
+  "pass": true
+}

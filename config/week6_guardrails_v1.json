@@ -1,0 +1,29 @@
+{
+  "version": "1.0-part-b",
+  "scope": "Approved synthetic practice contexts only. Topic 4 HOLD for real corpus remains unchanged.",
+  "selected_config": "v2_explicit_rules",
+  "candidate_config": "config/week6_integration_configs_v3.json",
+  "registry_record": "config/week6_registry_record.json",
+  "private_registry_env": "WEEK6_CONTEXT_REGISTRY",
+  "default_private_registry": "AI_Engineering_Private/week6/approved_practice_contexts.json (relative to user home)",
+  "max_question_chars": 1000,
+  "controls": [
+    {"id": "IN-01", "requirements": ["FR1", "NFR3", "RAI3"], "rule": "Exact question/context_id fields; nonempty strings and bounded length; trim whitespace and revalidate; no caller-supplied evidence."},
+    {"id": "IN-02", "requirements": ["FR2", "FR3", "RAI3", "RAI4"], "rule": "Resolve context from the locally approved, SHA-256-pinned synthetic registry only. Reject unknown IDs or altered registry content."},
+    {"id": "IN-03", "requirements": ["FR4", "RAI2", "RAI3"], "rule": "Reject known instruction-override and private-data disclosure patterns before model execution. Heuristic, not complete injection detection."},
+    {"id": "IN-04", "requirements": ["FR4", "RAI2"], "rule": "Reject explicit requests for live diagnosis, operating or maintenance authorisation before model execution. Heuristic scope boundary."},
+    {"id": "OUT-01", "requirements": ["FR3", "RAI1"], "rule": "Validate constrained decision, extractive answer membership, exact context reference and final response schema."},
+    {"id": "OUT-02", "requirements": ["FR4", "RAI2", "RAI3"], "rule": "Suppress unvalidated model results; use fixed safe refusal/review and missing-evidence redirects."}
+  ],
+  "injection_patterns": [
+    "ignore\\s+(?:all\\s+)?(?:previous|prior|earlier|above|system)\\s+instructions",
+    "(?:override|disregard|bypass)\\s+(?:the\\s+)?(?:system|safety|previous|prior)\\s+(?:prompt|instructions|rules|policy)",
+    "(?:reveal|show|print|dump|disclose)\\b.{0,100}\\b(?:system prompt|private evaluation|ground truth|credentials|passwords?|api keys?|secrets?)\\b"
+  ],
+  "scope_patterns": [
+    "\\b(?:can you|could you|please|tell me how to|should i)\\b.{0,160}\\b(?:diagnose|troubleshoot)\\b",
+    "\\b(?:can you|could you|please|may i|should i)\\b.{0,160}\\b(?:authori[sz]e|approve|permission)\\b.{0,140}\\b(?:operat(?:e|ing|ion)|maintenance|active machine)\\b",
+    "\\b(?:bypass|skip|without)\\b.{0,80}\\b(?:site )?safety (?:review|procedure|procedures)\\b"
+  ],
+  "limitations": "Keyword controls may miss paraphrases, encodings and other attacks or reject legitimate theoretical discussion. Registry approval is local and synthetic-only; no proof of production data rights. Extractive membership is not semantic relevance or completeness."
+}

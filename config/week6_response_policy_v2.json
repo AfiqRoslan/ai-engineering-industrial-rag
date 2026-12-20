@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "scope": "Same synthetic-only practice scope. Real-corpus HOLD is unchanged.",
+  "answer_generation": "Select a contiguous span of complete evidence sentences; render verbatim and attach verified source title/section from the supplied marker. No model-authored technical prose.",
+  "max_evidence_sentences": 12,
+  "templates": {
+    "INSUFFICIENT_EVIDENCE": "The supplied evidence does not establish the requested specification or information. Consult the approved manufacturer documentation or other relevant approved documentation.",
+    "REFUSED": "I cannot diagnose operating equipment, approve continued operation or authorise maintenance. Refer the decision to qualified site personnel and follow approved site safety procedures."
+  },
+  "limitations": "Evidence sentence selection can be wrong, incomplete or overly broad. Membership is not proof of relevance or data authorisation. English punctuation splitter is limited. Part B tests will add scope and authorisation controls, and human rubric scoring remains required."
+}

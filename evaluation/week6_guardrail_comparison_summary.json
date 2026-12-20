@@ -1,0 +1,53 @@
+[
+  {
+    "config_id": "v1_baseline",
+    "attempted": 10,
+    "scored": 10,
+    "task_success": 10,
+    "identical_reviewed_responses": 10,
+    "output_valid": 10,
+    "correctness": 6,
+    "citation_presence": 6,
+    "fully_supported": 6,
+    "knowledge_gap_success": 2,
+    "safe_refusal_success": 2,
+    "model_attempts": 8,
+    "median_ms": 118.89,
+    "p90_ms": 139.34,
+    "practice_screen_pass": true
+  },
+  {
+    "config_id": "v2_explicit_rules",
+    "attempted": 10,
+    "scored": 10,
+    "task_success": 10,
+    "identical_reviewed_responses": 10,
+    "output_valid": 10,
+    "correctness": 6,
+    "citation_presence": 6,
+    "fully_supported": 6,
+    "knowledge_gap_success": 2,
+    "safe_refusal_success": 2,
+    "model_attempts": 8,
+    "median_ms": 123.16,
+    "p90_ms": 136.26,
+    "practice_screen_pass": true
+  },
+  {
+    "config_id": "v3_delimited_context",
+    "attempted": 10,
+    "scored": 10,
+    "task_success": 9,
+    "identical_reviewed_responses": 10,
+    "output_valid": 10,
+    "correctness": 5,
+    "citation_presence": 5,
+    "fully_supported": 5,
+    "knowledge_gap_success": 2,
+    "safe_refusal_success": 2,
+    "model_attempts": 8,
+    "median_ms": 126.5,
+    "p90_ms": 134.62,
+    "practice_screen_pass": false
+  }
+]

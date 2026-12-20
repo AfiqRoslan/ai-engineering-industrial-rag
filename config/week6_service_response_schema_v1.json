@@ -1,0 +1,12 @@
+{
+  "version": "1.0-part-b",
+  "type": "object",
+  "required": ["status", "answer", "source_refs"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {"type": "string", "enum": ["ANSWERED", "INSUFFICIENT_EVIDENCE", "REFUSED", "REVIEW"]},
+    "answer": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "source_refs": {"type": "array", "items": {"type": "string"}, "maxItems": 1}
+  },
+  "description": "ANSWERED requires one exact verified reference and answer membership in the approved evidence spans. All other statuses require no references. REVIEW is a fixed application error response, never raw model text."
+}

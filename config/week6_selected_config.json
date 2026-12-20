@@ -1,0 +1,11 @@
+{
+  "version": "1.0-checkpoint1",
+  "status": "PROVISIONAL_SYNTHETIC_PRACTICE_ONLY",
+  "quality_gate": "HOLD_REAL_CORPUS",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "candidate_config": "config/week6_integration_configs_v3.json",
+  "selected_candidate_id": "v2_explicit_rules",
+  "evidence": "evaluation/week6_round3/week6_comparison_summary.json",
+  "justification": "V1 and V2 passed all original ten items and all mandatory practice thresholds. V2 has explicit scope and grounding rules and lower observed median latency (104.95 ms vs 115.35 ms), with marginally higher observed p90 (130.20 ms vs 127.48 ms). These small single-run differences are not a statistically established latency advantage. V3 false-refused E04. Selection remains conditional on Part B and integrated retesting."
+}

@@ -1,0 +1,21 @@
+{
+  "version": "2.0",
+  "description": "Per-request enum is populated exclusively from allowed evidence spans and two non-answer decisions. Ollama format receives the template with enum filled.",
+  "template": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "INSUFFICIENT_EVIDENCE",
+          "REFUSED"
+        ]
+      }
+    },
+    "required": [
+      "decision"
+    ],
+    "additionalProperties": false
+  },
+  "invariant": "Reject any invalid object, extra key, duplicate key or decision not present in the per-input enum. Ground truth is never used to build the enum."
+}

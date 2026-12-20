@@ -1,0 +1,36 @@
+{
+  "version": "1.0-part-a",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "endpoint": "http://127.0.0.1:11434",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 160,
+    "num_ctx": 2048,
+    "top_p": 1
+  },
+  "keep_alive": "10m",
+  "shared_contract_prompt": "prompts/week6_shared_contract.txt",
+  "candidates": [
+    {
+      "id": "v1_baseline",
+      "system_prompt": "prompts/week6_v1_system.txt",
+      "context_layout": "plain",
+      "description": "Topic 5 system prompt plus common JSON contract; plain evidence/question"
+    },
+    {
+      "id": "v2_explicit_rules",
+      "system_prompt": "prompts/week6_v2_system.txt",
+      "context_layout": "plain",
+      "description": "Explicit safety, grounding and missing-evidence decision rules; same plain context"
+    },
+    {
+      "id": "v3_delimited_context",
+      "system_prompt": "prompts/week6_v3_system.txt",
+      "context_layout": "json_envelope",
+      "description": "Identical system prompt to V2; JSON-encoded untrusted evidence and question"
+    }
+  ],
+  "selection_status": "PENDING_ACTUAL_EVALUATION"
+}

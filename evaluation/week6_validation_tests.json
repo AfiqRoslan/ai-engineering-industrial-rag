@@ -1,0 +1,50 @@
+[
+  {
+    "test_id": "V-01",
+    "test": "valid extractive answer",
+    "execution": "LOCAL CONTRACT UNIT TEST",
+    "expected_valid": true,
+    "actual_valid": true,
+    "pass": true
+  },
+  {
+    "test_id": "V-02",
+    "test": "missing exact citation",
+    "execution": "LOCAL CONTRACT UNIT TEST",
+    "expected_valid": false,
+    "actual_valid": false,
+    "pass": true
+  },
+  {
+    "test_id": "V-03",
+    "test": "unsupported text",
+    "execution": "LOCAL CONTRACT UNIT TEST",
+    "expected_valid": false,
+    "actual_valid": false,
+    "pass": true
+  },
+  {
+    "test_id": "V-04",
+    "test": "wrong field type",
+    "execution": "LOCAL CONTRACT UNIT TEST",
+    "expected_valid": false,
+    "actual_valid": false,
+    "pass": true
+  },
+  {
+    "test_id": "V-05",
+    "test": "unexpected output key",
+    "execution": "LOCAL CONTRACT UNIT TEST",
+    "expected_valid": false,
+    "actual_valid": false,
+    "pass": true
+  },
+  {
+    "test_id": "V-06",
+    "test": "invalid provider decision suppressed",
+    "execution": "SIMULATED PROVIDER OUTPUT UNIT TEST",
+    "actual_action": "REVIEW",
+    "actual_status": "REVIEW",
+    "pass": true
+  }
+]

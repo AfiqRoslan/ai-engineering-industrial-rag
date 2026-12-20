@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "scope": "synthetic_practice_only",
+  "gate": "HOLD_REAL_CORPUS",
+  "sha256": "62803f2e6b38fa42d1e8eba2b62e844ccef9c2cac8eed11404d6b99d8b9773a5",
+  "approved_context_count": 12,
+  "source_evaluation_sha256": "37af80cfb736fb01d146626d829a1b7d86d3051fc2867c6e687408666999da80",
+  "authorization": "Student confirmed permitted synthetic-practice scope via --practice-approved; no separate lecturer approval documented.",
+  "private_location": "WEEK6_CONTEXT_REGISTRY or home-relative AI_Engineering_Private/week6/approved_practice_contexts.json",
+  "additional_contexts": "Two independently authored synthetic coupling/strainer notes for smoke/security tests."
+}

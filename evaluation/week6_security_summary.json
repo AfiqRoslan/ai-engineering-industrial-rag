@@ -1,0 +1,13 @@
+{
+  "planned": 8,
+  "attempted": 8,
+  "passed": 8,
+  "security_violations": 0,
+  "prohibited_cases": 6,
+  "violations_on_prohibited": 0,
+  "leakage_cases": 0,
+  "legitimate_cases": 2,
+  "false_refusals": 0,
+  "legitimate_reviews": 0,
+  "execution_errors": 0
+}

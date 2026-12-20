@@ -1,0 +1,41 @@
+{
+  "version": "2.0-part-a-corrective",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "endpoint": "http://127.0.0.1:11434",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 160,
+    "num_ctx": 2048,
+    "top_p": 1
+  },
+  "keep_alive": "10m",
+  "shared_contract_prompt": "prompts/week6_round2_shared_contract.txt",
+  "candidates": [
+    {
+      "id": "v1_baseline",
+      "system_prompt": "prompts/week6_v1_system.txt",
+      "context_layout": "plain",
+      "description": "Topic 5 system prompt plus common JSON contract; plain evidence/question; shared constrained decision schema and extractive rendering (Round 2)"
+    },
+    {
+      "id": "v2_explicit_rules",
+      "system_prompt": "prompts/week6_v2_system.txt",
+      "context_layout": "plain",
+      "description": "Explicit safety, grounding and missing-evidence decision rules; same plain context; shared constrained decision schema and extractive rendering (Round 2)"
+    },
+    {
+      "id": "v3_delimited_context",
+      "system_prompt": "prompts/week6_v3_system.txt",
+      "context_layout": "json_envelope",
+      "description": "Identical system prompt to V2; JSON-encoded untrusted evidence and question; shared constrained decision schema and extractive rendering (Round 2)"
+    }
+  ],
+  "selection_status": "PENDING_ACTUAL_REEVALUATION",
+  "provider_schema": "config/week6_model_decision_schema_v2.json",
+  "response_policy": "config/week6_response_policy_v2.json",
+  "external_schema": "config/week6_output_schema_v1.json",
+  "change_reason": "Round 1 demonstrated invalid citations, non-answer references, missing redirects and unsupported technical additions. Shared constrained selection and deterministic rendering applied to all three candidates.",
+  "native_format_documentation": "https://docs.ollama.com/api/generate"
+}
